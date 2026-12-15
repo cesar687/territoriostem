@@ -255,6 +255,11 @@
   .cifra-meta b{color:var(--sol)}
   .tag-meta{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sol-osc);border:1px dashed var(--sol);border-radius:99px;padding:0 8px;margin-left:4px}
   @media (max-width:640px){.cifras{grid-template-columns:repeat(2,1fr)}}
+  .chips.firmantes .chip{background:var(--blanco);border:1px solid var(--linea);padding-left:8px}
+  .chips.firmantes .chip::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:1px}
+  .proyecto .leer{margin:14px 0 0}
+  .proyecto .leer a{font-weight:600;color:var(--sol-osc);text-decoration:none;border-bottom:2px solid currentColor}
+  .proyecto .leer a:hover{color:var(--sol)}
 </style>
 </head>
 <body>
@@ -337,7 +342,7 @@
 
     <div class="manifiesto">
       <div class="manifiesto-cab">
-        <span class="etiqueta">Manifiesto de Sonora · Hermosillo, mayo de 2026</span>
+        <span class="etiqueta">Manifiesto de Sonora · Hermosillo, 2 de junio de 2026</span>
         <h3>Territorio STEM+ Sostenible e Innovador: nos comprometemos a</h3>
       </div>
       <ol class="compromisos-v">
@@ -431,6 +436,36 @@
     <div class="proyecto">
       <div class="anio">2026</div>
       <div>
+        <h3>Formalización del territorio y firma del Manifiesto de Sonora</h3>
+        <p>Educación media superior y superior, sociedad civil, empresas y gobierno firmaron el <b>Manifiesto de Sonora: Territorio STEM+ Sostenible e Innovador</b>, una visión compartida para impulsar la educación STEM+, la innovación y el desarrollo sostenible en el estado.</p>
+        <div class="chips firmantes"><span class="chip" style="--k:#E8A23A">Sociedad civil</span><span class="chip" style="--k:#1F6B4A">Academia</span><span class="chip" style="--k:#C2502A">Empresas</span><span class="chip" style="--k:#2F6FB0">Gobierno</span></div>
+        <div class="chips"><span class="chip">2 de junio de 2026</span><span class="chip">Hermosillo</span><span class="chip">Sostenibilidad · Inclusión · Innovación</span></div>
+        <p class="leer"><a href="https://dimexideas.com/firma-del-manifiesto-de-sonora-territorio-stem-sostenible-e-innovador/" target="_blank" rel="noopener">Lee el artículo completo en Dimex Ideas →</a></p>
+      </div>
+    </div>
+    <div class="proyecto">
+      <div class="anio">2026</div>
+      <div>
+        <h3>Primer Taller STEM+ para docentes</h3>
+        <p>Docentes de bachillerato de todo el estado, en tres talleres simultáneos.</p>
+        <div class="chips"><span class="chip">13 de agosto de 2026</span><span class="chip">3 talleres</span></div>
+        <div class="stats">
+          <div><b>125</b><span>docentes</span></div>
+          <div><b>42</b><span>preparatorias</span></div>
+          <div><b>22</b><span>ciudades</span></div>
+          <div><b>9</b><span>subsistemas</span></div>
+          <div><b>97%</b><span>lo calificó muy bueno o sobresaliente</span></div>
+        </div>
+        <div class="barras">
+          <div class="barra" style="--k:#E8A23A;--v:100%"><span class="b-nom">Ciencia, de la Teoría a la Práctica</span><span class="b-fila"><span class="b-rel"></span><b>74</b></span></div>
+          <div class="barra" style="--k:#C2502A;--v:36%"><span class="b-nom">STEM+ Basado en Robótica</span><span class="b-fila"><span class="b-rel"></span><b>27</b></span></div>
+          <div class="barra" style="--k:#1F6B4A;--v:32%"><span class="b-nom">Del Microscopio al Aprendizaje STEM+</span><span class="b-fila"><span class="b-rel"></span><b>24</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="proyecto">
+      <div class="anio">2026</div>
+      <div>
         <h3>Primera Semana STEM+ Sonora</h3>
         <p>Talleres para estudiantes en cinco municipios.</p>
         <div class="chips temas"><span class="chip">Robótica</span><span class="chip">Realidad virtual</span><span class="chip">Diseño</span><span class="chip">Ecotecnias</span><span class="chip">Ciberseguridad</span></div>
@@ -458,26 +493,6 @@
             <li><b>9:00 – 15:00</b>Taller “Ciencia, de la Teoría a la Práctica”. Dimex Ideas A.C.</li>
           </ul></div>
         </details>
-      </div>
-    </div>
-    <div class="proyecto">
-      <div class="anio">2026</div>
-      <div>
-        <h3>Primer Taller STEM+ para docentes</h3>
-        <p>Docentes de bachillerato de todo el estado, en tres talleres simultáneos.</p>
-        <div class="chips"><span class="chip">13 de agosto de 2026</span><span class="chip">3 talleres</span></div>
-        <div class="stats">
-          <div><b>125</b><span>docentes</span></div>
-          <div><b>42</b><span>preparatorias</span></div>
-          <div><b>22</b><span>ciudades</span></div>
-          <div><b>9</b><span>subsistemas</span></div>
-          <div><b>97%</b><span>lo calificó muy bueno o sobresaliente</span></div>
-        </div>
-        <div class="barras">
-          <div class="barra" style="--k:#E8A23A;--v:100%"><span class="b-nom">Ciencia, de la Teoría a la Práctica</span><span class="b-fila"><span class="b-rel"></span><b>74</b></span></div>
-          <div class="barra" style="--k:#C2502A;--v:36%"><span class="b-nom">STEM+ Basado en Robótica</span><span class="b-fila"><span class="b-rel"></span><b>27</b></span></div>
-          <div class="barra" style="--k:#1F6B4A;--v:32%"><span class="b-nom">Del Microscopio al Aprendizaje STEM+</span><span class="b-fila"><span class="b-rel"></span><b>24</b></span></div>
-        </div>
       </div>
     </div>
   </div>
