@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Territorio STEM+ Sonora</title>
+<meta name="claude:search" content="Sitio de una página del Territorio STEM+ Sonora, parte de la Red STEM Latinoamérica. Muestra cifras de impacto, impulsores y aliados por sector, hoja de ruta 2026–2027, proyectos como la Semana STEM+ y el Primer Taller STEM+, y datos de contacto. Diseño azul marino con acentos terracota y caminos inspirados en el logo.">
+<link rel="icon" type="image/svg+xml" href="img/TSS-icono.svg">
+<link rel="apple-touch-icon" href="img/TSS-icono.png">
+<meta name="description" content="Territorio STEM+ Sonora: alianza de gobierno, empresas, academia y sociedad civil por la educación en ciencia, tecnología, ingeniería y matemáticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --arena:#f5f7fa; --arena-2:#e9eef4; --tinta:#1c2733; --tinta-2:#556170;
+    --sol:#C2502A; --sol-osc:#C2502A; --cielo:#1E3A5F; --saguaro:#1E3A5F; --ambar:#C2502A; --azul:#1E3A5F;
+    --blanco:#ffffff; --linea:#e3e8ee;
+    --pendiente:#fff3c4; --pendiente-borde:#d9a400;
+    --r:10px; --ancho:1240px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--arena);color:var(--tinta);font:16px/1.6 Roboto,system-ui,sans-serif}
+  h1,h2,h3{font-family:Roboto,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0 0 .5em}
+  h2{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+  h3{font-size:1.05rem}
+  p{margin:0 0 1em}
+  p,.lead,.dia li{text-align:justify;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+  a{color:var(--cielo)}
+  .contenedor{max-width:var(--ancho);margin:0 auto;padding:0 16px}
+  section{padding:40px 0}
+  .etiqueta{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sol-osc);margin-bottom:.6em}
+  .lead{font-size:1.02rem;color:var(--tinta-2)}
+
+  /* Marcador de dato pendiente */
+  .falta{background:var(--pendiente);border:1px dashed var(--pendiente-borde);border-radius:6px;padding:0 .35em;font-weight:500}
+  .aviso{background:var(--pendiente);border-bottom:1px solid var(--pendiente-borde);font-size:.9rem;text-align:center;padding:8px 16px}
+
+  /* Navegación */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+  .nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .marca{display:flex;align-items:center}
+  .marca img{height:38px;width:auto;display:block}
+  .nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+  .nav ul a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav ul a:hover{color:var(--sol-osc)}
+  .menu-btn{display:none;background:none;border:1px solid var(--linea);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+
+  /* Portada */
+  .portada{position:relative;overflow:hidden;background:var(--arena);color:var(--tinta);padding:48px 0 32px}
+  .portada-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+  .portada-icono{position:relative;width:100%;max-width:230px;justify-self:end}
+  .portada-icono svg{display:block;width:100%;height:auto;overflow:visible}
+  .punto{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transition:transform .18s}
+  .punto:hover,.punto:focus-visible,.punto.activo{transform:scale(1.18)}
+  .letrero{position:absolute;z-index:5;width:220px;background:#fff;border:1px solid var(--linea);border-radius:8px;box-shadow:0 8px 24px rgba(30,58,95,.16);padding:10px 12px;font-size:.85rem;line-height:1.4;color:var(--tinta-2);pointer-events:none;transform:translate(calc(-100% - 16px),-50%)}
+  .letrero b{display:block;color:var(--cielo);font-size:.92rem;margin-bottom:2px}
+  .letrero::after{content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;background:#fff;border-right:1px solid var(--linea);border-top:1px solid var(--linea);transform:translateY(-50%) rotate(45deg)}
+  .portada h1{font-size:clamp(2rem,4.2vw,3rem)}
+  .portada .lead{color:var(--tinta-2)}
+  .botones{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+  .btn{display:inline-block;padding:10px 20px;font-size:.95rem;border-radius:999px;font-weight:600;text-decoration:none}
+  .btn-prim{background:var(--cielo);color:#fff}
+  .btn-sec{background:#fff;color:var(--cielo);border:1px solid var(--linea)}
+
+  /* Cifras */
+  .cifras{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:16px}
+  .cifra{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:18px}
+  .cifra b{display:block;font-family:Roboto,sans-serif;font-size:1.8rem;color:var(--cielo);line-height:1.1}
+  .cifra small{color:var(--tinta-2)}
+
+  /* Tarjetas */
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:20px}
+  .tarjeta .num{font-family:Roboto,sans-serif;color:var(--sol);font-size:1.1rem;font-weight:700}
+
+  /* Aliados */
+  .bg-claro{background:var(--blanco)}
+  .manifiesto{margin-top:24px;background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--sol);border-radius:var(--r);padding:22px 24px}
+  .manifiesto h3{margin:0 0 .4em}
+  .compromisos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin:12px 0 0;padding-left:1.2em}
+  .compromisos li{text-align:justify;color:var(--tinta-2);font-size:.93rem}
+  .compromisos b{color:var(--cielo)}
+  .lema{margin:14px 0 0;color:var(--cielo)}
+  .lineas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}
+  .lineas b{color:var(--cielo);font-size:.9rem;margin-right:4px}
+  .linea-chip{font-size:.82rem;color:var(--tinta-2);background:var(--arena);border:1px solid var(--linea);border-radius:99px;padding:3px 12px}
+  .camino{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;padding:28px 56px 8px 28px}
+  .camino-trazo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+  .camino-trazo path{fill:none;stroke:var(--cielo);stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
+  .camino-trazo circle{fill:#fff;stroke:var(--cielo);stroke-width:5}
+  .estacion{position:relative;z-index:1}
+  .nodo{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--k);color:#fff;font-weight:700;font-size:1rem;box-shadow:0 0 0 6px #fff}
+  .est-txt{margin-top:16px;padding-right:6px}
+  .est-txt h3{margin:.1em 0 .3em}
+  .est-txt p{margin:0 0 .5em;font-size:.93rem}
+  .est-txt small{color:var(--sol-osc);font-weight:500;font-size:.8rem}
+  .e4{grid-column:3;grid-row:2}.e5{grid-column:2;grid-row:2}.e6{grid-column:1;grid-row:2}
+  @media (max-width:900px){
+    .camino{grid-template-columns:1fr;gap:24px;padding:8px 0 8px 0}
+    .e4,.e5,.e6{grid-column:auto;grid-row:auto}
+    .estacion{display:grid;grid-template-columns:40px 1fr;gap:14px}
+    .est-txt{margin-top:0}
+  }
+  .plazo{align-self:flex-start;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--cielo);background:var(--arena);border:1px solid var(--linea);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  @media (max-width:900px){.compromisos{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.compromisos{grid-template-columns:1fr}.manifiesto{padding:18px}.manifiesto p,.compromisos li{text-align:left}}
+  .sectores{display:flex;flex-direction:column;margin-top:12px;border-bottom:1px solid var(--linea)}
+  .sector{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;border-top:1px solid var(--linea);padding:14px 0}
+  .sector h3{color:var(--cielo);margin:0;font-size:1rem}
+  .sector h3 small{display:block;font-size:.8rem;font-weight:400;color:var(--tinta-2);margin-top:2px}
+  .muro{display:flex;flex-wrap:wrap;gap:10px}
+  .tile{display:flex;align-items:center;justify-content:center;width:124px;height:70px;padding:8px;background:#fff;border:1px solid var(--linea);border-radius:8px;text-align:center;text-decoration:none}
+  .tile img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain}
+  .tile .nombre{display:none;font-weight:700;font-size:.85rem;line-height:1.25;color:var(--cielo)}
+  .tile.sin-logo img{display:none}
+  .tile.sin-logo .nombre{display:block}
+  .tile.sumate{--k:#2F6FB0;border:2px dashed var(--k);background:color-mix(in srgb,var(--k) 8%,#fff);color:var(--k);font-size:2rem;font-weight:300;line-height:1}
+  .tile.sumate:hover{background:var(--k);color:#fff;border-style:solid}
+  .tile.sumate.k-azul{--k:#2F6FB0}.tile.sumate.k-verde{--k:#1F6B4A}.tile.sumate.k-ambar{--k:#E8A23A}.tile.sumate.k-terra{--k:#C2502A}
+  a.tile,a.logo-aliado{transition:border-color .15s,box-shadow .15s,transform .15s}
+  a.tile:not(.sumate):hover,a.logo-aliado:hover{border-color:var(--cielo);box-shadow:0 4px 14px rgba(30,58,95,.12);transform:translateY(-2px)}
+  a.tile:focus-visible,a.logo-aliado:focus-visible{outline:2px solid var(--cielo);outline-offset:2px}
+
+  /* Impulsores */
+  .porque p{color:var(--tinta-2)}
+  .impulsores{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 8px}
+  .impulsor{display:flex;flex-direction:column;gap:8px}
+  .impulsor h3{font-size:.98rem;color:var(--cielo);margin:6px 0 0}
+  .impulsor p{font-size:.9rem;color:var(--tinta-2);margin:0;line-height:1.5}
+  .logo-aliado{display:flex;align-items:center;justify-content:center;height:96px;padding:12px;background:#fff;border:1px solid var(--linea);border-radius:var(--r);text-decoration:none}
+  .logo-aliado img{max-width:100%;max-height:68px;width:auto;height:auto;object-fit:contain}
+  .logo-aliado .nombre{display:none;text-align:center;font-weight:600;color:var(--cielo);font-size:.95rem;line-height:1.3}
+  .logo-aliado.sin-logo img{display:none}
+  .logo-aliado.sin-logo .nombre{display:block}
+  .logo-aliado.sin-logo{border-style:dashed;background:var(--pendiente);border-color:var(--pendiente-borde)}
+  .sub{font-size:.95rem;font-family:Roboto,sans-serif;font-weight:600;color:var(--tinta-2);margin-top:36px}
+
+  /* Programa de la Semana */
+  details.programa{margin-top:14px;border-top:1px solid var(--linea);padding-top:10px}
+  details.programa summary{cursor:pointer;font-weight:600;color:var(--cielo)}
+  .dia{margin-top:14px}
+  .dia h4{margin:0 0 6px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--sol-osc)}
+  .dia ul{margin:0;padding-left:0;list-style:none}
+  .dia li{margin:0 0 8px;padding-left:110px;position:relative;font-size:.95rem}
+  .dia li b{position:absolute;left:0;color:var(--tinta);font-weight:600}
+  @media (max-width:640px){.dia li{padding-left:0}.dia li b{position:static;display:block}}
+
+  /* Proyectos */
+  .proyecto{display:grid;grid-template-columns:90px 1fr;gap:18px;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:22px;margin-top:16px}
+  .proyecto .anio{font-family:Roboto,sans-serif;font-weight:700;font-size:1.3rem;color:var(--cielo)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{font-size:.82rem;background:var(--arena-2);border-radius:999px;padding:3px 10px}
+
+  /* Red */
+  .red{background:var(--cielo);color:#eef4f8}
+  .red h2{color:#fff}
+  .red .lead{color:#cfe0ea}
+  .red a{color:#fff}
+
+  /* Contacto */
+  .contacto{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
+  .caja{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:24px}
+  .caja dl{margin:0}
+  .caja dt{font-weight:600;font-size:.85rem;color:var(--tinta-2);margin-top:12px}
+  .caja dd{margin:2px 0 0}
+
+  footer{background:var(--cielo);color:#d6dfe8;padding:40px 0;font-size:.9rem}
+  footer .contenedor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  footer img{height:52px;width:auto;display:block}
+
+  @media (max-width:900px){
+    .cifras{grid-template-columns:repeat(3,1fr)}
+    .rejilla{grid-template-columns:1fr 1fr}
+    .impulsores{grid-template-columns:1fr 1fr;gap:20px}
+    .contacto{grid-template-columns:1fr}
+    .portada-grid{grid-template-columns:1fr}
+    .portada-icono{display:none}
+  }
+  @media (max-width:640px){
+    .impulsores{grid-template-columns:1fr}
+    .impulsor{display:grid;grid-template-columns:110px 1fr;column-gap:14px;align-items:start}
+    .impulsor .logo-aliado{grid-row:span 2;height:80px}
+    .impulsor h3{margin:0}
+    section{padding:32px 0}
+    .menu-btn{display:block}
+    .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--arena);border-bottom:1px solid var(--linea)}
+    .nav ul.abierto{display:flex}
+    .nav ul a{display:block;padding:14px 16px;border-top:1px solid var(--linea)}
+    .rejilla{grid-template-columns:1fr}
+    .sector{grid-template-columns:1fr;gap:10px}
+    .muro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tile{width:auto}
+    .proyecto{grid-template-columns:1fr;gap:6px}
+    .portada{padding:32px 0 24px}
+  }
+
+  /* Caminos del logo en toda la página */
+  .etiqueta::before{content:"";display:inline-block;width:34px;height:12px;margin-right:8px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='12'%3E%3Cpath d='M2 6H18' stroke='%23C2502A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='6' r='5' fill='%23C2502A'/%3E%3C/svg%3E") no-repeat}
+  .sector{position:relative;--k:var(--cielo)}
+  .s-gob{--k:#2F6FB0}.s-aca{--k:#1F6B4A}.s-soc{--k:#E8A23A}.s-emp{--k:#C2502A}
+  .sector::before{content:"";position:absolute;left:7px;top:-1px;bottom:-1px;width:6px;background:var(--cielo)}
+  .sector:first-child::before{top:50%}.sector:last-child::before{bottom:50%}
+  .sector h3{position:relative;padding-left:34px}
+  .sector h3::before{content:"";position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 5px #fff}
+  details.programa[open]{padding-bottom:4px}
+  .dia{position:relative;padding-left:34px;margin-top:0;padding-top:14px}
+  .dia::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:6px;background:var(--cielo)}
+  .programa .dia:nth-of-type(1)::before{top:24px}.programa .dia:last-of-type::before{bottom:auto;height:24px}
+  .dia h4{position:relative}
+  .dia h4::before{content:"";position:absolute;left:-34px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--k,#E8A23A);box-shadow:0 0 0 5px #fff}
+  .programa .dia:nth-of-type(5n+1){--k:#E8A23A}.programa .dia:nth-of-type(5n+2){--k:#1F6B4A}.programa .dia:nth-of-type(5n+3){--k:#C2502A}.programa .dia:nth-of-type(5n+4){--k:#2F6FB0}.programa .dia:nth-of-type(5n+5){--k:#E8A23A}
+  .red{position:relative;overflow:hidden}
+  .red .contenedor{position:relative;z-index:1}
+  .red-s{position:absolute;right:6%;top:50%;transform:translateY(-50%);height:78%;width:auto;pointer-events:none}
+  .red .contenedor{padding-right:min(30%,340px)}
+  @media (max-width:900px){.red-s{display:none}.red .contenedor{padding-right:16px}}
+  @media (max-width:640px){.sector{padding-left:0}.muro{padding-left:34px}}
+
+  /* Versión visual */
+  .proposito{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:500;color:var(--cielo);border-left:5px solid var(--sol);padding:4px 0 4px 16px;margin:6px 0 4px;text-align:left}
+  .t-vis .t-cab{display:flex;align-items:center;gap:10px}
+  .punto-k{width:16px;height:16px;border-radius:50%;background:var(--k)}
+  .t-vis h3{margin:.35em 0 .1em}
+  .t-sub{color:var(--tinta-2);font-size:.9rem;margin:0 0 10px;text-align:left}
+  .t-vis .chips{margin-top:0}
+  .roles{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .roles li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:500;color:var(--cielo);border-bottom:1px dashed var(--linea);padding-bottom:4px}
+  .roles span{color:var(--tinta-2);font-weight:400}
+  .compromisos-v{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .compromisos-v li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:.9rem;color:var(--cielo)}
+  .c-num{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--k);color:#fff;font-weight:700;box-shadow:0 0 0 5px #fff}
+  .meta{font-size:1.5rem;color:var(--sol);font-weight:900;line-height:1}
+  .chips.temas{margin-top:6px}
+  .red-datos{display:flex;flex-wrap:wrap;gap:14px 40px;margin:8px 0 18px}
+  .red-datos div{display:flex;flex-direction:column}
+  .red-datos b{font-size:2.2rem;font-weight:900;color:#fff;line-height:1}
+  .red-datos span{color:#cfe0ea;font-size:.9rem}
+  @media (max-width:900px){.compromisos-v{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.compromisos-v{grid-template-columns:repeat(2,1fr)}}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+  .stats div{display:flex;flex-direction:column;background:var(--arena);border-radius:var(--r);padding:10px 12px}
+  .stats b{font-size:1.9rem;font-weight:900;color:var(--cielo);line-height:1.05}
+  .stats span{font-size:.8rem;color:var(--tinta-2);line-height:1.3}
+  .stats div:last-child b{color:var(--sol)}
+  .barras{display:grid;gap:8px}
+  .barra .b-nom{display:block;font-size:.85rem;color:var(--tinta-2);margin-bottom:2px}
+  .b-fila{display:flex;align-items:center;gap:10px}
+  .b-rel{height:12px;width:var(--v);background:var(--k);border-radius:99px;min-width:12px}
+  .b-fila b{font-size:.95rem;color:var(--cielo)}
+  @media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .cifra-meta b{color:var(--sol)}
+  .tag-meta{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sol-osc);border:1px dashed var(--sol);border-radius:99px;padding:0 8px;margin-left:4px}
+  @media (max-width:640px){.cifras{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="contenedor">
+    <a class="marca" href="#inicio"><img src="img/TSS-logo-principal.svg" alt="Territorio STEM+ Sonora"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul id="menu">
+      <li><a href="#territorio">El territorio</a></li>
+      <li><a href="#aliados">Aliados</a></li>
+      <li><a href="#ruta">Hoja de ruta</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#red">La Red</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+  <div class="contenedor portada-grid">
+   <div>
+    <span class="etiqueta">Territorio STEM+ · Red STEM Latinoamérica</span>
+    <h1>Ciencia y tecnología que nacen en el desierto</h1>
+    <p class="lead">Gobierno, academia, empresas y sociedad civil unidos para que niñas, niños y jóvenes aprendan ciencia resolviendo los retos de Sonora.</p>
+    <div class="botones">
+      <a class="btn btn-prim" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-sec" href="#contacto">Súmate como aliado</a>
+    </div>
+   </div>
+   <div class="portada-icono" id="icono-s">
+    <svg viewBox="21 15 118 130" role="img" aria-label="Ícono del Territorio STEM+ Sonora: cada punto representa un sector">
+      <defs><mask id="kicono2" maskUnits="userSpaceOnUse" x="-50" y="-50" width="400" height="400"><rect x="-50" y="-50" width="400" height="400" fill="#fff"/><circle cx="118" cy="30" r="15" fill="#000"/><circle cx="36" cy="52" r="15" fill="#000"/><circle cx="124" cy="104" r="15" fill="#000"/><circle cx="42" cy="130" r="15" fill="#000"/><circle cx="80" cy="78" r="6.5" fill="#000"/></mask></defs>
+      <path d="M118 30 H58 L36 52 L58 78 H102 L124 104 L102 130 H42" stroke="#1E3A5F" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="none" mask="url(#kicono2)"/>
+      <g role="button" aria-label="Sociedad civil" class="punto" tabindex="0" data-titulo="Sociedad civil" data-texto="Organizaciones y fundaciones que acercan la ciencia a las comunidades." style="--px:118px;--py:30px"><circle cx="118" cy="30" r="13" fill="#E8A23A"/></g>
+      <g role="button" aria-label="Academia" class="punto" tabindex="0" data-titulo="Academia" data-texto="Universidades y escuelas que forman y comparten conocimiento." style="--px:36px;--py:52px"><circle cx="36" cy="52" r="13" fill="#1F6B4A"/></g>
+      <g role="button" aria-label="Empresas" class="punto" tabindex="0" data-titulo="Empresas" data-texto="El sector productivo que conecta el aprendizaje con el trabajo real." style="--px:124px;--py:104px"><circle cx="124" cy="104" r="13" fill="#C2502A"/></g>
+      <g role="button" aria-label="Gobierno" class="punto" tabindex="0" data-titulo="Gobierno" data-texto="Las instituciones públicas que llevan el territorio a todas las escuelas." style="--px:42px;--py:130px"><circle cx="42" cy="130" r="13" fill="#2F6FB0"/></g>
+      <g role="button" aria-label="Niñas, niños y jóvenes" class="punto" tabindex="0" data-titulo="Niñas, niños y jóvenes" data-texto="El centro de todo: el territorio trabaja para que aprendan ciencia resolviendo los retos de Sonora." style="--px:80px;--py:78px"><circle cx="80" cy="78" r="12" fill="transparent"/><circle cx="80" cy="78" r="9" fill="none" stroke="#1E3A5F" stroke-width="5"/></g>
+    </svg>
+    <div class="letrero" role="tooltip" hidden><b></b><span></span></div>
+   </div>
+  </div>
+</section>
+
+<!-- CIFRAS -->
+<section id="cifras" style="padding:24px 0 8px">
+  <div class="contenedor">
+    <span class="etiqueta">Nuestro alcance</span>
+    <h2>El territorio en números</h2>
+    <div class="cifras">
+      <div class="cifra"><b>125</b><small>docentes formados</small></div>
+      <div class="cifra"><b>42</b><small>preparatorias</small></div>
+      <div class="cifra"><b>22</b><small>ciudades</small></div>
+      <div class="cifra"><b>9</b><small>subsistemas</small></div>
+      <div class="cifra"><b>9</b><small>instituciones aliadas</small></div>
+      <div class="cifra cifra-meta"><b>97%</b><small>satisfacción docente</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- EL TERRITORIO -->
+<section id="territorio">
+  <div class="contenedor">
+    <span class="etiqueta">Qué es el Territorio STEM+ Sonora</span>
+    <h2>Una iniciativa de impacto colectivo</h2>
+    <p class="lead">Declarado en 2026 como parte de la Red STEM Latinoamérica.</p>
+    <p class="proposito">Educación STEM+ integral, pertinente y de calidad para los proyectos de vida de niñas, niños y jóvenes.</p>
+    <div class="rejilla">
+      <div class="tarjeta t-vis" style="--k:#E8A23A"><div class="t-cab"><span class="punto-k"></span><div class="num">01</div></div><h3>Pertinencia</h3><p class="t-sub">Por qué STEM+ en Sonora</p><div class="chips"><span class="chip">Desarrollo económico</span><span class="chip">Equidad educativa</span><span class="chip">Futuro regional</span></div></div>
+      <div class="tarjeta t-vis" style="--k:#1F6B4A"><div class="t-cab"><span class="punto-k"></span><div class="num">02</div></div><h3>Desafíos</h3><p class="t-sub">Lo que queremos cambiar</p><div class="chips"><span class="chip">Desigualdad educativa</span><span class="chip">Brecha de talento</span><span class="chip">Más experiencias</span><span class="chip">Más coordinación</span></div></div>
+      <div class="tarjeta t-vis" style="--k:#C2502A"><div class="t-cab"><span class="punto-k"></span><div class="num">03</div></div><h3>Actores</h3><p class="t-sub">Quiénes participan</p><div class="chips"><span class="chip">Gobierno</span><span class="chip">Academia</span><span class="chip">Industria</span><span class="chip">Sociedad civil</span><span class="chip">Comunidad educativa</span></div></div>
+      <div class="tarjeta t-vis" style="--k:#2F6FB0"><div class="t-cab"><span class="punto-k"></span><div class="num">04</div></div><h3>Gobernanza</h3><p class="t-sub">Comité con gobernanza distribuida</p><ul class="roles"><li><span>Coordinación técnica</span>Comité del territorio</li><li><span>Comunicación</span>SEC</li><li><span>Experiencias educativas</span>Dimex Ideas</li><li><span>Vínculo con la industria</span>CLAS</li></ul></div>
+      <div class="tarjeta t-vis" style="--k:#E8A23A"><div class="t-cab"><span class="punto-k"></span><div class="num">05</div></div><h3>Agenda compartida</h3><p class="t-sub">Tres objetivos</p><div class="chips"><span class="chip">Docentes STEM+</span><span class="chip">Aprendizajes y vocaciones</span><span class="chip">Ecosistema articulado</span></div></div>
+      <div class="tarjeta t-vis" style="--k:#1F6B4A"><div class="t-cab"><span class="punto-k"></span><div class="num">06</div></div><h3>Seguimiento</h3><p class="t-sub">Medimos y comunicamos el impacto</p><div class="chips"><span class="chip">Transparencia</span><span class="chip">Mejora continua</span><span class="chip">Calendario por ciclo escolar</span></div></div>
+    </div>
+
+    <div class="manifiesto">
+      <div class="manifiesto-cab">
+        <span class="etiqueta">Manifiesto de Sonora · Hermosillo, mayo de 2026</span>
+        <h3>Territorio STEM+ Sostenible e Innovador: nos comprometemos a</h3>
+      </div>
+      <ol class="compromisos-v">
+        <li style="--k:#E8A23A"><span class="c-num">1</span><b>Cultura STEM+ latinoamericana</b></li>
+        <li style="--k:#1F6B4A"><span class="c-num">2</span><b>Pedagogía inclusiva y sostenible</b></li>
+        <li style="--k:#C2502A"><span class="c-num">3</span><b>Alianzas entre sectores</b></li>
+        <li style="--k:#2F6FB0"><span class="c-num">4</span><b>Espacios de experimentación</b></li>
+        <li style="--k:#E8A23A"><span class="c-num">5</span><b>Medir y comunicar el impacto</b></li>
+        <li style="--k:#1F6B4A"><span class="c-num">6</span><b>Proyectos de innovación</b></li>
+      </ol>
+      <p class="lema"><b>Sonora</b>, innovación orientada al talento humano.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALIADOS -->
+<section id="aliados" class="bg-claro">
+  <div class="contenedor">
+    <span class="etiqueta">Quiénes lo hacemos posible</span>
+    <h2>Impulsado por</h2>
+    <div class="porque">
+      <p class="lead">Ninguna institución puede sola: unimos esfuerzos para llevar STEM+ a todo Sonora.</p>
+    </div>
+    <div class="impulsores">
+      <article class="impulsor">
+        <a class="logo-aliado" href="https://tec.mx/es" target="_blank" rel="noopener" title="Visitar sitio: Tecnológico de Monterrey"><img src="img/aliados/tec-monterrey.svg" alt="Tecnológico de Monterrey" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Tecnológico de Monterrey</span></a>
+        <h3>Tecnológico de Monterrey</h3>
+        <p>Innovación educativa y robótica.</p>
+      </article>
+      <article class="impulsor">
+        <a class="logo-aliado" href="https://dimexideas.com/" target="_blank" rel="noopener" title="Visitar sitio: Dimex Ideas A.C."><img src="img/aliados/dimex-icono.png" alt="Dimex Ideas A.C." onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Dimex Ideas A.C.</span></a>
+        <h3>Dimex Ideas A.C.</h3>
+        <p>Experiencias STEAM y ExpoCiencias Sonora.</p>
+      </article>
+      <article class="impulsor">
+        <a class="logo-aliado" href="https://sec.sonora.gob.mx/" target="_blank" rel="noopener" title="Visitar sitio: Secretaría de Educación y Cultura de Sonora"><img src="img/aliados/sec-sonora.png" alt="Secretaría de Educación y Cultura de Sonora" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Secretaría de Educación y Cultura de Sonora</span></a>
+        <h3>Secretaría de Educación y Cultura de Sonora</h3>
+        <p>Conexión con las escuelas del estado.</p>
+      </article>
+      <article class="impulsor">
+        <a class="logo-aliado" href="https://www.unison.mx/" target="_blank" rel="noopener" title="Visitar sitio: Universidad de Sonora"><img src="img/aliados/unison.svg" alt="Universidad de Sonora" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Universidad de Sonora</span></a>
+        <h3>Universidad de Sonora</h3>
+        <p>Ciencia en todas las regiones.</p>
+      </article>
+    </div>
+    <h3 class="sub">Aliados por sector</h3>
+    <div class="sectores">
+      <div class="sector s-gob"><h3>Gobierno</h3><div class="muro">
+        <a class="tile" href="https://sec.sonora.gob.mx/" target="_blank" rel="noopener" title="Visitar sitio: Secretaría de Educación y Cultura de Sonora"><img src="img/aliados/sec-sonora.png" alt="Secretaría de Educación y Cultura de Sonora" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Secretaría de Educación y Cultura de Sonora</span></a>
+      </div></div>
+      <div class="sector s-aca"><h3>Academia</h3><div class="muro">
+        <a class="tile" href="https://tec.mx/es" target="_blank" rel="noopener" title="Visitar sitio: Tecnológico de Monterrey"><img src="img/aliados/tec-monterrey.svg" alt="Tecnológico de Monterrey" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Tecnológico de Monterrey</span></a>
+        <a class="tile" href="https://www.unison.mx/" target="_blank" rel="noopener" title="Visitar sitio: Universidad de Sonora"><img src="img/aliados/unison.svg" alt="Universidad de Sonora" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Universidad de Sonora</span></a>
+        <a class="tile" href="https://www.itson.mx/" target="_blank" rel="noopener" title="Visitar sitio: Instituto Tecnológico de Sonora"><img src="img/aliados/itson.png" alt="Instituto Tecnológico de Sonora" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Instituto Tecnológico de Sonora</span></a>
+        <a class="tile" href="https://uniyaqui.sonora.gob.mx/" target="_blank" rel="noopener" title="Visitar sitio: Universidad del Pueblo Yaqui"><img src="img/aliados/upy.svg" alt="Universidad del Pueblo Yaqui" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Universidad del Pueblo Yaqui</span></a>
+        <a class="tile" href="https://utguaymas.sonora.gob.mx/" target="_blank" rel="noopener" title="Visitar sitio: Universidad Tecnológica de Guaymas"><img src="img/aliados/utguaymas.svg" alt="Universidad Tecnológica de Guaymas" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Universidad Tecnológica de Guaymas</span></a>
+        <a class="tile" href="https://www.ciad.mx/" target="_blank" rel="noopener" title="Visitar sitio: Centro de Investigación en Alimentación y Desarrollo"><img src="img/aliados/ciad.png" alt="Centro de Investigación en Alimentación y Desarrollo (CIAD)" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">CIAD</span></a>
+      </div></div>
+      <div class="sector s-soc"><h3>Sociedad civil</h3><div class="muro">
+        <a class="tile" href="https://dimexideas.com/" target="_blank" rel="noopener" title="Visitar sitio: Dimex Ideas A.C."><img src="img/aliados/dimex-icono.png" alt="Dimex Ideas A.C." onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Dimex Ideas A.C.</span></a>
+      </div></div>
+      <div class="sector s-emp"><h3>Empresas</h3><div class="muro">
+        <a class="tile" href="https://clas.com.mx/" target="_blank" rel="noopener" title="Visitar sitio: Clúster Automotriz de Sonora"><img src="img/aliados/clas.png" alt="Clúster Automotriz de Sonora (CLAS)" onerror="this.parentNode.classList.add('sin-logo')"><span class="nombre">Clúster Automotriz de Sonora</span></a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="ruta" class="bg-claro">
+  <div class="contenedor">
+    <span class="etiqueta">Hoja de ruta 2026–2027</span>
+    <h2>Lo que vamos a hacer</h2>
+    <div class="lineas"><b>Líneas de trabajo</b><span class="linea-chip">Formación continua de docentes</span><span class="linea-chip">Comunidades y redes de aprendizaje</span><span class="linea-chip">Experiencias para estudiantes</span><span class="linea-chip">Intercambio entre estudiantes</span><span class="linea-chip">Liderazgo compartido</span></div>
+    <div class="camino">
+      <svg class="camino-trazo" aria-hidden="true"><path/></svg>
+      <div class="estacion e1" style="--k:#E8A23A"><span class="nodo">1</span><div class="est-txt"><span class="plazo">Corto plazo</span><h3>Formación docente STEM+</h3><p><b class="meta">200</b> docentes con certificación digital en el <b>Laboratorio Virtual de Dimex</b>, desde enero de 2027.</p><small>Tec de Monterrey · Dimex Ideas · SEC · Unison · Red STEM Latinoamérica</small></div></div>
+      <div class="estacion e2" style="--k:#1F6B4A"><span class="nodo">2</span><div class="est-txt"><span class="plazo">Mediano plazo</span><h3>Redes de docentes</h3><p>Mesas de trabajo y red de docentes universitarios.</p><small>Unison · Tec de Monterrey · Dimex Ideas</small></div></div>
+      <div class="estacion e3" style="--k:#C2502A"><span class="nodo">3</span><div class="est-txt"><span class="plazo">Corto plazo</span><h3>Agenda STEM</h3><p>Calendario de actividades del ciclo 2026–2027.</p><small>SEC · Dimex Ideas</small></div></div>
+      <div class="estacion e4" style="--k:#2F6FB0"><span class="nodo">4</span><div class="est-txt"><span class="plazo">Corto plazo</span><h3>Mujeres en STEM</h3><p>Conferencias y charlas para jóvenes de prepa.</p><small>Agenda del territorio</small></div></div>
+      <div class="estacion e5" style="--k:#E8A23A"><span class="nodo">5</span><div class="est-txt"><span class="plazo">Mediano plazo</span><h3>Mentorías de la industria</h3><p>La industria acompaña proyectos de robótica.</p><small>Clúster Automotriz de Sonora</small></div></div>
+      <div class="estacion e6" style="--k:#1F6B4A"><span class="nodo">6</span><div class="est-txt"><span class="plazo">Corto plazo</span><h3>Orientación vocacional y ferias</h3><p>Foro vocacional, ExpoCiencias y Feria Mexicana de Ciencia y Tecnología.</p><small>SEC · Unison · Dimex Ideas</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="contenedor">
+    <span class="etiqueta">Lo que hemos hecho</span>
+    <h2>Proyectos y actividades</h2>
+    <div class="proyecto">
+      <div class="anio">2026</div>
+      <div>
+        <h3>Primera Semana STEM+ Sonora</h3>
+        <p>Talleres para estudiantes en cinco municipios.</p>
+        <div class="chips temas"><span class="chip">Robótica</span><span class="chip">Realidad virtual</span><span class="chip">Diseño</span><span class="chip">Ecotecnias</span><span class="chip">Ciberseguridad</span></div>
+        <div class="chips"><span class="chip">3 al 7 de noviembre de 2026</span><span class="chip">10 actividades</span><span class="chip">Hermosillo · Navojoa · Cajeme · Guaymas · Santa Ana</span></div>
+        <details class="programa">
+          <summary>Ver el programa completo</summary>
+          <div class="dia"><h4>3 de noviembre</h4><ul>
+            <li><b>10:30 – 12:00</b>Inauguración de la Semana STEM+. Exposición del equipo de robótica de PrepaTec Sonora Norte y demostración de competencia FTC de FIRST. Patio central de la SEC Centro.</li>
+          </ul></div>
+          <div class="dia"><h4>4 de noviembre</h4><ul>
+            <li><b>8:00 – 13:00</b>Taller de Robótica. Prepa Tec, campus Navojoa.</li>
+            <li><b>12:00 – 15:00</b>Inmersión para el bienestar: realidad virtual y habilidades psicológicas para promover la salud mental. Dra. Diana Mejía Cruz y Dr. Laurent Ávila Chauvet. ITSON Cajeme. Para público de 15 a 60 años.</li>
+          </ul></div>
+          <div class="dia"><h4>5 de noviembre</h4><ul>
+            <li><b>8:00 – 13:00</b>Ecotecnias desde el territorio: Sembrando seguridad alimentaria. Universidad del Pueblo Yaqui, con estudiantes de 3er grado de la Telesecundaria 331.</li>
+            <li><b>10:00 – 11:00</b>Presentación de la Revista Nechi, de divulgación de Educación Tecnológica de México. Universidad Tecnológica de Guaymas.</li>
+            <li><b>10:00 – 14:00</b>Taller de Diseño. Universidad Tecnológica de Guaymas, con estudiantes de Escolaridad DUAL del Conalep Plutarco Elías Calles, Guaymas.</li>
+          </ul></div>
+          <div class="dia"><h4>6 de noviembre</h4><ul>
+            <li><b>8:00 – 13:00</b>Ecotecnias desde el territorio: Sembrando seguridad alimentaria. Universidad del Pueblo Yaqui, con estudiantes de 5º semestre del CBTA No. 26.</li>
+            <li><b>9:00 – 15:00</b>Taller de Robótica. Tecnológico de Monterrey, campus Sonora Norte, en la Universidad de Sonora, campus Santa Ana.</li>
+          </ul></div>
+          <div class="dia"><h4>7 de noviembre</h4><ul>
+            <li><b>8:00 – 15:00</b>Taller de Robótica Prepa Tec y Hackathon Rally de Ciberseguridad CODEXIA. Tecnológico de Monterrey, campus Sonora Norte.</li>
+            <li><b>9:00 – 15:00</b>Taller “Ciencia, de la Teoría a la Práctica”. Dimex Ideas A.C.</li>
+          </ul></div>
+        </details>
+      </div>
+    </div>
+    <div class="proyecto">
+      <div class="anio">2026</div>
+      <div>
+        <h3>Primer Taller STEM+ para docentes</h3>
+        <p>Docentes de bachillerato de todo el estado, en tres talleres simultáneos.</p>
+        <div class="chips"><span class="chip">13 de agosto de 2026</span><span class="chip">3 talleres</span></div>
+        <div class="stats">
+          <div><b>125</b><span>docentes</span></div>
+          <div><b>42</b><span>preparatorias</span></div>
+          <div><b>22</b><span>ciudades</span></div>
+          <div><b>9</b><span>subsistemas</span></div>
+          <div><b>97%</b><span>lo calificó muy bueno o sobresaliente</span></div>
+        </div>
+        <div class="barras">
+          <div class="barra" style="--k:#E8A23A;--v:100%"><span class="b-nom">Ciencia, de la Teoría a la Práctica</span><span class="b-fila"><span class="b-rel"></span><b>74</b></span></div>
+          <div class="barra" style="--k:#C2502A;--v:36%"><span class="b-nom">STEM+ Basado en Robótica</span><span class="b-fila"><span class="b-rel"></span><b>27</b></span></div>
+          <div class="barra" style="--k:#1F6B4A;--v:32%"><span class="b-nom">Del Microscopio al Aprendizaje STEM+</span><span class="b-fila"><span class="b-rel"></span><b>24</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED -->
+<section id="red" class="red">
+  <svg class="red-s" viewBox="21 15 118 130" aria-hidden="true"><path d="M118 30 H58 L36 52 L58 78 H102 L124 104 L102 130 H42" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><circle cx="118" cy="30" r="12" fill="#E8A23A"/><circle cx="36" cy="52" r="12" fill="#1F6B4A"/><circle cx="124" cy="104" r="12" fill="#C2502A"/><circle cx="42" cy="130" r="12" fill="#2F6FB0"/><circle cx="80" cy="78" r="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></svg>
+  <div class="contenedor">
+    <span class="etiqueta" style="color:#b9c8d8">Parte de algo más grande</span>
+    <h2>Somos parte de la Red STEM Latinoamérica</h2>
+    <div class="red-datos"><div><b>+200</b><span>instituciones</span></div><div><b>14</b><span>países</span></div><div><b>STEM+</b><span>con enfoque territorial</span></div></div>
+    <p><a href="https://educacion.stem.siemens-stiftung.org/red-stem-latinoamerica/" target="_blank" rel="noopener">Conoce la Red STEM Latinoamérica →</a></p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contenedor contacto">
+    <div>
+      <span class="etiqueta">Súmate</span>
+      <h2>¿Tu escuela, empresa o institución quiere participar?</h2>
+      <p class="lead">Buscamos aliados que quieran aportar tiempo, espacios, conocimiento o recursos para la educación STEM+ en Sonora.</p>
+    </div>
+    <div class="caja">
+      <dl>
+        <dt>Coordinación técnica</dt><dd>Comité del Territorio STEM+ Sonora</dd>
+        <dt>Correo</dt><dd><a href="mailto:territoriostem@dimexideas.com">territoriostem@dimexideas.com</a></dd>
+        <dt>Instagram</dt><dd>Territorio STEM Sonora</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <img src="img/TSS-logo-invertido.svg" alt="Territorio STEM+ Sonora">
+    <span>Territorio STEM+ de la Red STEM Latinoamérica · © 2026</span>
+  </div>
+</footer>
+
+<script>
+  const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+  btn.addEventListener('click',()=>{const a=menu.classList.toggle('abierto');btn.setAttribute('aria-expanded',a)});
+  menu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{menu.classList.remove('abierto');btn.setAttribute('aria-expanded',false)}));
+
+  // Letreros del ícono de la S
+  (function(){
+    const caja=document.getElementById('icono-s'); if(!caja) return;
+    const svg=caja.querySelector('svg'), let_=caja.querySelector('.letrero');
+    const vb=svg.viewBox.baseVal;
+    function mostrar(g){
+      caja.querySelectorAll('.punto.activo').forEach(x=>x.classList.remove('activo'));
+      g.classList.add('activo');
+      const c=g.querySelector('circle'), r=svg.getBoundingClientRect(), k=r.width/vb.width;
+      const x=(c.cx.baseVal.value-vb.x-c.r.baseVal.value)*k, y=(c.cy.baseVal.value-vb.y)*k;
+      let_.querySelector('b').textContent=g.dataset.titulo;
+      let_.querySelector('span').textContent=g.dataset.texto;
+      let_.style.left=x+'px'; let_.style.top=y+'px'; let_.hidden=false;
+    }
+    function ocultar(){let_.hidden=true;caja.querySelectorAll('.punto.activo').forEach(x=>x.classList.remove('activo'))}
+    caja.querySelectorAll('.punto').forEach(g=>{
+      g.addEventListener('mouseenter',()=>mostrar(g));
+      g.addEventListener('focus',()=>mostrar(g));
+      g.addEventListener('click',()=>mostrar(g));
+      g.addEventListener('mouseleave',ocultar);
+      g.addEventListener('blur',ocultar);
+    });
+  })();
+
+  // Camino de la hoja de ruta, con la misma forma de la S del logo
+  (function(){
+    const w=document.querySelector('.camino'); if(!w) return;
+    const svg=w.querySelector('.camino-trazo'), path=svg.querySelector('path');
+    function trazar(){
+      const r=w.getBoundingClientRect();
+      const P=[...w.querySelectorAll('.nodo')].map(n=>{const b=n.getBoundingClientRect();return{x:b.left-r.left+b.width/2,y:b.top-r.top+b.height/2}});
+      svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+      svg.querySelectorAll('circle').forEach(c=>c.remove());
+      let d, ini, fin;
+      if(Math.abs(P[0].y-P[1].y)<2){
+        const y1=P[0].y, y2=P[3].y, xe=r.width-40, g=Math.min(32,(y2-y1)/2);
+        d=`M${P[0].x-24} ${y1} H${xe} L${xe+g} ${y1+g} V${y2-g} L${xe} ${y2} H${P[5].x-24}`;
+        ini=[P[0].x-24,y1]; fin=[P[5].x-24,y2];
+      }else{
+        const x=P[0].x, a=P[0].y-30, b=P[P.length-1].y+30;
+        d=`M${x} ${a} V${b}`; ini=[x,a]; fin=[x,b];
+      }
+      path.setAttribute('d',d);
+      [ini,fin].forEach(([cx,cy])=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',9);svg.appendChild(c)});
+    }
+    trazar(); addEventListener('resize',trazar); addEventListener('load',trazar);
+    if(document.fonts) document.fonts.ready.then(trazar);
+  })();
+</script>
+</body>
+</html>
