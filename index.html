@@ -215,7 +215,7 @@
   .red .contenedor{position:relative;z-index:1}
   .red-s{position:absolute;right:6%;top:50%;transform:translateY(-50%);height:78%;width:auto;pointer-events:none}
   .red .contenedor{padding-right:min(30%,340px)}
-  @media (max-width:900px){.red-s{display:none}.red .contenedor{padding-right:16px}}
+  @media (max-width:900px){.red-s{position:static;display:block;transform:none;height:180px;margin:0 auto 24px}.red .contenedor{padding-right:16px}}
   @media (max-width:640px){.sector{padding-left:0}.muro{padding-left:34px}}
 
   /* Versión visual */
@@ -485,7 +485,7 @@
 
 <!-- RED -->
 <section id="red" class="red">
-  <svg class="red-s" viewBox="21 15 118 130" aria-hidden="true"><path d="M118 30 H58 L36 52 L58 78 H102 L124 104 L102 130 H42" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><circle cx="118" cy="30" r="12" fill="#E8A23A"/><circle cx="36" cy="52" r="12" fill="#1F6B4A"/><circle cx="124" cy="104" r="12" fill="#C2502A"/><circle cx="42" cy="130" r="12" fill="#2F6FB0"/><circle cx="80" cy="78" r="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></svg>
+  <img class="red-s" src="img/aliados/red-stem-latam.svg" alt="Mapa de la Red STEM Latinoamérica">
   <div class="contenedor">
     <span class="etiqueta" style="color:#b9c8d8">Parte de algo más grande</span>
     <h2>Somos parte de la Red STEM Latinoamérica</h2>
