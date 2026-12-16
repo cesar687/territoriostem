@@ -261,6 +261,13 @@
   .proyecto .leer a{font-weight:600;color:var(--sol-osc);text-decoration:none;border-bottom:2px solid currentColor}
   .proyecto .leer a:hover{color:var(--sol)}
   .stats.stats-2{grid-template-columns:repeat(2,minmax(0,220px))}
+  .cifra-total,.cifra-proy{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+  .cifra-total{background:var(--cielo);border-color:var(--cielo)}
+  .cifra-total b{color:#fff;font-size:2.6rem}
+  .cifra-total small{color:#cfe0ea}
+  .cifra-proy{border:2px dashed var(--sol);background:#fff7f2}
+  .cifra-proy b{color:var(--sol);font-size:2.6rem}
+  .cifra-proy small{color:var(--sol-osc);font-weight:600}
 </style>
 </head>
 <body>
@@ -315,7 +322,11 @@
     <span class="etiqueta">Nuestro alcance</span>
     <h2>El territorio en números</h2>
     <div class="cifras">
+      <div class="cifra cifra-total"><b>192</b><small>personas participantes: docentes y estudiantes</small></div>
       <div class="cifra"><b>125</b><small>docentes formados</small></div>
+      <div class="cifra"><b>67</b><small>estudiantes en talleres</small></div>
+      <div class="cifra cifra-proy"><b>6,000</b><small>estudiantes beneficiados · meta 2027</small></div>
+      <div class="cifra"><b>13</b><small>actividades realizadas</small></div>
       <div class="cifra"><b>42</b><small>preparatorias</small></div>
       <div class="cifra"><b>22</b><small>ciudades</small></div>
       <div class="cifra"><b>9</b><small>subsistemas</small></div>
@@ -458,7 +469,7 @@
           <div><b>97%</b><span>lo calificó muy bueno o sobresaliente</span></div>
         </div>
         <div class="barras">
-          <div class="barra" style="--k:#E8A23A;--v:100%"><span class="b-nom">Ciencia, de la Teoría a la Práctica</span><span class="b-fila"><span class="b-rel"></span><b>74</b></span></div>
+          <div class="barra" style="--k:#E8A23A;--v:100%"><span class="b-nom">Ciencia, de la Teoría a la Práctica · Dimex Ideas</span><span class="b-fila"><span class="b-rel"></span><b>74</b></span></div>
           <div class="barra" style="--k:#C2502A;--v:36%"><span class="b-nom">STEM+ Basado en Robótica</span><span class="b-fila"><span class="b-rel"></span><b>27</b></span></div>
           <div class="barra" style="--k:#1F6B4A;--v:32%"><span class="b-nom">Del Microscopio al Aprendizaje STEM+</span><span class="b-fila"><span class="b-rel"></span><b>24</b></span></div>
         </div>
@@ -501,7 +512,7 @@
           </ul></div>
           <div class="dia"><h4>7 de noviembre</h4><ul>
             <li><b>8:00 – 15:00</b>Taller de Robótica Prepa Tec y Hackathon Rally de Ciberseguridad CODEXIA. Tecnológico de Monterrey, campus Sonora Norte.</li>
-            <li><b>9:00 – 15:00</b>Taller “Ciencia, de la Teoría a la Práctica”. Dimex Ideas A.C.</li>
+            <li><b>9:00 – 15:00</b>Taller “Ciencia, de la Teoría a la Práctica”, de Dimex Ideas A.C.</li>
           </ul></div>
         </details>
       </div>
